@@ -8,7 +8,7 @@ test('production overlay preserves current HTML and narrows its additions to Ape
  assert.ok(result.includes('guided-production-wizard'));
  assert.ok(result.includes('<script src="collins-panel.js"></script>'));
  assert.ok(result.includes("script-src 'self' 'unsafe-inline' https://apex.barsys.com"));
- assert.ok(result.includes('connect-src https://apex.barsys.com'));
+ assert.ok(result.includes("connect-src 'self' https://apex.barsys.com"),'production pages must reach their own /api');
  assert.ok(result.includes("form-action 'none'"));
  assert.equal(patchHTML(result),result);
  assert.throws(()=>patchHTML('<head></head>'));
