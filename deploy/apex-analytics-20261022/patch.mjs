@@ -14,6 +14,7 @@ export function patchHTML(html){
     let directive=directives.find(x=>x[0]===name);
     if(!directive){directive=[name,...(directives.find(x=>x[0]==='default-src')?.slice(1)||["'self'"])];directives.push(directive);}
     for(let i=directive.length-1;i>0;i--)if(directive[i]==="'none'")directive.splice(i,1);
+    if(!directive.includes("'self'"))directive.splice(1,0,"'self'");
     if(!directive.includes(origin))directive.push(origin);
    }
    return 'content="'+directives.map(x=>x.join(' ')).join('; ')+'"';
